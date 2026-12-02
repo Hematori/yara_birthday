@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيد ميلاد يارا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#ffd9ec; --bg2:#ffb6d9; --card:#ffffff; --text:#3a2340; --sub:#8a6485;
+  --accent:#ff4f9e; --accent2:#7b5bff; --btn:#ff4f9e; --btn-text:#fff;
+  --btn2:#f1e4ef; --btn2-text:#5c3f59;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top: env(safe-area-inset-top,0px);
+  padding-bottom: env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg1:#231129; --bg2:#3a1a3e; --card:#2c1832; --text:#f6e9f4; --sub:#c9a7c6;
+    --accent:#ff7bc0; --accent2:#a78bff; --btn:#ff7bc0; --btn-text:#1b0f20;
+    --btn2:#3f2a42; --btn2-text:#f0e0ef;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#231129; --bg2:#3a1a3e; --card:#2c1832; --text:#f6e9f4; --sub:#c9a7c6;
+  --accent:#ff7bc0; --accent2:#a78bff; --btn:#ff7bc0; --btn-text:#1b0f20;
+  --btn2:#3f2a42; --btn2-text:#f0e0ef;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0; color:var(--text);
+  font-family:'Baloo Bhaijaan 2','Tahoma','Segoe UI',sans-serif;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255,255,255,0.35), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(255,255,255,0.25), transparent 45%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+  display:flex; justify-content:center; align-items:flex-start;
+  min-height:100%; padding:30px 14px 60px;
+  overflow-x:hidden;
+}
+.float-emoji{
+  position:fixed; top:-60px; font-size:1.6rem; opacity:0.75;
+  animation: fall linear infinite; pointer-events:none; z-index:0;
+}
+@keyframes fall{
+  to{ transform: translateY(115vh) rotate(360deg); }
+}
+.card{
+  background:var(--card); border-radius:28px; padding:34px 24px;
+  max-width:440px; width:100%; text-align:center;
+  box-shadow:0 20px 45px rgba(120,20,80,0.18);
+  position:relative; z-index:1;
+  border:1px solid rgba(255,255,255,0.4);
+  animation: pop .45s cubic-bezier(.2,.9,.3,1.3);
+}
+@keyframes pop{ from{opacity:0; transform:scale(.92) translateY(10px);} to{opacity:1; transform:scale(1) translateY(0);} }
+h1{font-size:1.7rem; margin:0 0 8px; font-weight:700;}
+.sub{color:var(--sub); font-size:1rem; margin-bottom:22px;}
+.msg{font-size:1.15rem; line-height:1.85; padding:6px;}
+.btnrow{display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:14px;}
+button{
+  background:linear-gradient(135deg, var(--btn), var(--accent2));
+  color:var(--btn-text); border:none; border-radius:16px;
+  padding:13px 26px; font-size:1.05rem; cursor:pointer; font-weight:700;
+  font-family:inherit;
+  box-shadow:0 8px 18px rgba(255,79,158,0.35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+button.secondary{
+  background:var(--btn2); color:var(--btn2-text); box-shadow:none;
+}
+button:active{transform:scale(0.94);}
+.age-input{
+  font-size:1.5rem; text-align:center; width:140px; padding:12px;
+  border-radius:16px; border:2px solid var(--accent); background:var(--card);
+  color:var(--text); margin-bottom:16px; font-family:inherit; font-weight:700;
+}
+.age-input:focus{outline:none; box-shadow:0 0 0 4px rgba(255,79,158,0.18);}
+.screen{display:none;}
+.screen.show{display:block; animation: pop .35s cubic-bezier(.2,.9,.3,1.3);}
+#choiceStage{position:relative; height:230px; width:100%;}
+#noBtn, #yesBtn{position:absolute; transition: top .25s ease, left .25s ease;}
+.emoji-lg{font-size:3rem; display:block; margin-bottom:6px;}
+</style>
+</head>
+<body>
+
+<div class="float-emoji" style="left:8%; animation-duration:9s; animation-delay:0s;">🎈</div>
+<div class="float-emoji" style="left:25%; animation-duration:12s; animation-delay:2s;">🎉</div>
+<div class="float-emoji" style="left:50%; animation-duration:10s; animation-delay:1s;">✨</div>
+<div class="float-emoji" style="left:70%; animation-duration:13s; animation-delay:3s;">🎀</div>
+<div class="float-emoji" style="left:88%; animation-duration:11s; animation-delay:0.5s;">🎈</div>
+
+<div class="card" id="card">
+
+  <div class="screen show" id="screen0">
+    <span class="emoji-lg">🎁</span>
+    <h1>يارا</h1>
+    <p class="sub">تبين تشوفين الهدية؟</p>
+    <div id="choiceStage">
+      <button id="noBtn" class="secondary">لا</button>
+      <button id="yesBtn">نعم</button>
+    </div>
+    <p class="msg" id="askMsg"></p>
+  </div>
+
+  <div class="screen" id="screen1">
+    <span class="emoji-lg">🤔</span>
+    <h1>طيب قبل كذا...</h1>
+    <p class="sub">اختاري وحدة من اثنين 👀</p>
+    <div class="btnrow">
+      <button onclick="pickOption('me')">انا 😏</button>
+      <button onclick="pickOption('gift')">الهدية 🎁</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screenGiftIntro">
+    <span class="emoji-lg">🥲</span>
+    <p class="msg">و انا كيف</p>
+    <div class="btnrow">
+      <button onclick="openGame()">لعبة البالون 🎈</button>
+      <button class="secondary" onclick="toScreenAge()">طيب كملي بس</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screenGame">
+    <h1>طيري واجمعي الهدايا 🎈</h1>
+    <p class="sub" id="gameStatus">اسحبي البالون بإصبعك لأي مكان — تجنبي الصواعق واجمعي الهدايا 🎁</p>
+    <canvas id="gameCanvas" width="300" height="420" style="background:#9fd8ff; border-radius:18px; touch-action:none; max-width:100%; display:block; margin:0 auto;"></canvas>
+    <div class="btnrow">
+      <button class="secondary" onclick="toScreenAge()">تخطي اللعبة</button>
+    </div>
+  </div>
+
+  <div class="screen" id="screenAge">
+    <span class="emoji-lg">🧮</span>
+    <h1>حساب العمر الرسمي</h1>
+    <p class="sub">اكتبي عمرك الحقيقي بنفسك (بصراحة تامة)</p>
+    <input type="number" id="ageInput" class="age-input" placeholder="العمر">
+    <br>
+    <button onclick="toQuiz()">طيب وبعدين؟</button>
+  </div>
+
+  <div class="screen" id="screenQuiz">
+    <span class="emoji-lg">🍼</span>
+    <p class="msg">You're just a baby</p>
+    <button onclick="toFinalGift()">كملي 🙂</button>
+  </div>
+
+  <div class="screen" id="finalGift">
+    <span class="emoji-lg">🎂</span>
+    <h1>بس بجد يا يارا</h1>
+    <p class="msg">
+      Happy birthday 😄<br><br>
+      انتي شخص ما يتعوض، وكبرك "من جحش لحمار" واصلي على ذا المنوال 🙂✌️<br><br>
+      كل عام وانتي بخير وسعادة ونجاح، وربي يسعدك ويحقق كل اللي تتمنينه.<br><br>
+      <b>عيد ميلاد سعيد يا غالية 🎉</b>
+    </p>
+  </div>
+
+  <div class="screen" id="finalMe">
+    <span class="emoji-lg">🥹</span>
+    <p class="msg">
+      اوووف بينتيلي وكبرتي في عيني وصارت رتبتك من جحش إلى حمار 🐴💕<br><br>
+      بس بجد، كل عام وانتي بخير يا أغلى يارا. عيد ميلاد سعيد 🎂
+    </p>
+  </div>
+
+</div>
+
+<script>
+/* ===== Screen 0: لا / نعم ===== */
+const noBtn = document.getElementById('noBtn');
+const yesBtn = document.getElementById('yesBtn');
+const askMsg = document.getElementById('askMsg');
+const stage = document.getElementById('choiceStage');
+let noCount = 0;
+let yesScale = 1;
+
+function moveNoRandom(){
+  const maxX = Math.max(0, stage.clientWidth - noBtn.offsetWidth);
+  const maxY = Math.max(0, stage.clientHeight - noBtn.offsetHeight);
+  noBtn.style.left = (Math.random() * maxX) + 'px';
+  noBtn.style.top = (Math.random() * maxY) + 'px';
+  const randomScale = 0.6 + Math.random() * 0.8;
+  noBtn.style.transform = 'scale(' + randomScale + ')';
+}
+
+function handleNo(e){
+  e.preventDefault();
+  noCount++;
+  moveNoRandom();
+  yesScale += 0.18;
+  yesBtn.style.transform = 'scale(' + yesScale + ')';
+  if(noCount % 8 === 0){
+    askMsg.textContent = 'براحتك 😌';
+  } else {
+    askMsg.textContent = 'متأكدة؟ 👀';
+  }
+}
+noBtn.addEventListener('click', handleNo);
+noBtn.addEventListener('touchstart', handleNo);
+
+function goToChoice(e){
+  e.preventDefault();
+  document.getElementById('screen0').classList.remove('show');
+  document.getElementById('screen1').classList.add('show');
+}
+yesBtn.addEventListener('click', goToChoice);
+yesBtn.addEventListener('touchstart', goToChoice);
+
+window.addEventListener('load', ()=>{
+  noBtn.style.left = '30px';
+  noBtn.style.top = '20px';
+  yesBtn.style.left = '150px';
+  yesBtn.style.top = '20px';
+});
+
+/* ===== Screen 1: اختيار انا / الهدية ===== */
+function pickOption(choice){
+  document.getElementById('screen1').classList.remove('show');
+  if(choice === 'gift'){
+    document.getElementById('screenGiftIntro').classList.add('show');
+  } else {
+    document.getElementById('finalMe').classList.add('show');
+  }
+}
+
+function toScreenAge(){
+  document.getElementById('screenGiftIntro').classList.remove('show');
+  document.getElementById('screenAge').classList.add('show');
+}
+function toQuiz(){
+  document.getElementById('screenAge').classList.remove('show');
+  document.getElementById('screenQuiz').classList.add('show');
+}
+function toFinalGift(){
+  document.getElementById('screenQuiz').classList.remove('show');
+  document.getElementById('finalGift').classList.add('show');
+}
+
+/* ===== لعبة البالون ===== */
+let gameRunning = false;
+let gameLoopId = null;
+let canvas, ctx;
+let balloonX = 150;
+let balloonY = 310;
+let items = [];
+let collected = 0;
+let spawnTimer = 0;
+
+let balloonTargetX, balloonTargetY;
+let lives = 3;
+let level = 1;
+let score = 0;
+let dragging = false;
+let stars = [];
+
+function getStage(lv){
+  if(lv <= 2) return 'ground';
+  if(lv <= 4) return 'sky';
+  if(lv <= 6) return 'space';
+  return 'stars';
+}
+function stageLabel(stage){
+  return {ground:'الأرض 🌱', sky:'السماء ☁️', space:'الفضاء 🚀', stars:'النجوم ✨'}[stage];
+}
+
+function openGame(){
+  document.getElementById('screenGiftIntro').classList.remove('show');
+  document.getElementById('screenGame').classList.add('show');
+  setTimeout(startGame, 50);
+}
+
+function startGame(){
+  canvas = document.getElementById('gameCanvas');
+  ctx = canvas.getContext('2d');
+  balloonX = canvas.width/2;
+  balloonTargetX = balloonX;
+  balloonY = canvas.height - 70;
+  balloonTargetY = balloonY;
+  items = [];
+  collected = 0;
+  lives = 3;
+  level = 1;
+  score = 0;
+  spawnTimer = 0;
+  gameRunning = true;
+  stars = [];
+  for(let i=0;i<45;i++){
+    stars.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, r:Math.random()*1.6+0.4, tw:Math.random()*Math.PI*2});
+  }
+  updateStatus();
+  if(gameLoopId) cancelAnimationFrame(gameLoopId);
+  gameLoop();
+}
+
+function updateStatus(){
+  const stage = getStage(level);
+  document.getElementById('gameStatus').textContent =
+    stageLabel(stage) + ' • النقاط ' + score + ' • القلوب ' + '❤️'.repeat(lives);
+}
+
+function pointerPos(e){
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+}
+
+function dragStart(e){
+  e.preventDefault();
+  dragging = true;
+  dragMove(e);
+}
+function dragMove(e){
+  if(!dragging) return;
+  e.preventDefault();
+  const p = pointerPos(e);
+  balloonTargetX = Math.max(24, Math.min(canvas.width-24, p.x));
+  balloonTargetY = Math.max(40, Math.min(canvas.height-30, p.y));
+}
+function dragEnd(e){ dragging = false; }
+
+function attachControls(){
+  canvas.addEventListener('mousedown', dragStart);
+  canvas.addEventListener('mousemove', dragMove);
+  window.addEventListener('mouseup', dragEnd);
+  canvas.addEventListener('touchstart', dragStart, {passive:false});
+  canvas.addEventListener('touchmove', dragMove, {passive:false});
+  canvas.addEventListener('touchend', dragEnd);
+}
+
+const stageObstacles = {
+  ground: ['cloud','plane'],
+  sky: ['cloud','plane','balloon'],
+  space: ['meteor','balloon'],
+  stars: ['meteor','plane']
+};
+
+function spawnItem(){
+  const isGift = Math.random() < 0.5;
+  const x = 28 + Math.random() * (canvas.width - 56);
+  const baseSpeed = 1.8 + level * 0.35;
+  let type = 'gift';
+  if(!isGift){
+    const pool = stageObstacles[getStage(level)];
+    type = pool[Math.floor(Math.random()*pool.length)];
+  }
+  items.push({x:x, y:-24, type: type, speed: baseSpeed + Math.random()*1.2});
+}
+
+function drawBalloon(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  const grad = ctx.createRadialGradient(-6,-10,4,0,0,22);
+  grad.addColorStop(0, '#ffb3d9');
+  grad.addColorStop(1, '#ff4f9e');
+  ctx.beginPath();
+  ctx.ellipse(0,0,20,24,0,0,Math.PI*2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-4,22); ctx.lineTo(4,22); ctx.lineTo(0,30); ctx.closePath();
+  ctx.fillStyle = '#ff4f9e';
+  ctx.fill();
+  ctx.strokeStyle = '#a06';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(0,30); ctx.lineTo(-10,52); ctx.lineTo(10,52); ctx.closePath();
+  ctx.stroke();
+  ctx.fillStyle = '#7b5bff';
+  ctx.fillRect(-12,50,24,16);
+  ctx.restore();
+}
+
+function drawGift(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle = '#ffd34d';
+  ctx.fillRect(-14,-10,28,22);
+  ctx.fillStyle = '#ff4f9e';
+  ctx.fillRect(-3,-10,6,22);
+  ctx.fillRect(-14,-2,28,6);
+  ctx.beginPath();
+  ctx.arc(-6,-12,5,0,Math.PI*2);
+  ctx.arc(6,-12,5,0,Math.PI*2);
+  ctx.fillStyle = '#ff4f9e';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawCloudObstacle(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle = '#ffffff';
+  ctx.strokeStyle = '#cfd8e3';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.arc(-10,2,10,0,Math.PI*2);
+  ctx.arc(6,0,13,0,Math.PI*2);
+  ctx.arc(18,4,8,0,Math.PI*2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawPlaneObstacle(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(-0.15);
+  ctx.fillStyle = '#9aa7b8';
+  ctx.beginPath();
+  ctx.moveTo(-20,0); ctx.lineTo(16,-3); ctx.lineTo(20,0); ctx.lineTo(16,3); ctx.closePath();
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-4,-2); ctx.lineTo(2,-14); ctx.lineTo(6,-2); ctx.closePath();
+  ctx.moveTo(-4,2); ctx.lineTo(2,14); ctx.lineTo(6,2); ctx.closePath();
+  ctx.fillStyle = '#7d8aa0';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawRivalBalloon(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  const grad = ctx.createRadialGradient(-4,-6,3,0,0,16);
+  grad.addColorStop(0, '#6b6bff');
+  grad.addColorStop(1, '#2c2c8a');
+  ctx.beginPath();
+  ctx.ellipse(0,0,14,17,0,0,Math.PI*2);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-3,15); ctx.lineTo(3,15); ctx.lineTo(0,20); ctx.closePath();
+  ctx.fillStyle = '#2c2c8a';
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawMeteor(x,y){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.fillStyle = '#8a6b4f';
+  ctx.beginPath();
+  ctx.arc(0,0,11,0,Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.beginPath(); ctx.arc(-3,-3,3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(4,3,2,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,180,80,0.6)';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-6,-16); ctx.lineTo(0,-6); ctx.stroke();
+  ctx.restore();
+}
+
+function drawObstacle(it){
+  if(it.type==='cloud') drawCloudObstacle(it.x, it.y);
+  else if(it.type==='plane') drawPlaneObstacle(it.x, it.y);
+  else if(it.type==='balloon') drawRivalBalloon(it.x, it.y);
+  else drawMeteor(it.x, it.y);
+}
+
+function drawBackground(stage){
+  const w = canvas.width, h = canvas.height;
+  let grad;
+  if(stage === 'ground'){
+    grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, '#9fd8ff');
+    grad.addColorStop(0.7, '#cdeeff');
+    grad.addColorStop(0.7, '#8fd68a');
+    grad.addColorStop(1, '#6cc266');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = '#ffe36b';
+    ctx.beginPath(); ctx.arc(w-40,40,20,0,Math.PI*2); ctx.fill();
+  } else if(stage === 'sky'){
+    grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, '#4fa3ff');
+    grad.addColorStop(1, '#bfe3ff');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+  } else if(stage === 'space'){
+    grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, '#120a2e');
+    grad.addColorStop(1, '#3a1f66');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    for(let i=0;i<20;i++){
+      const sx = (i*53)%w, sy = (i*97)%h;
+      ctx.fillRect(sx, sy, 1.5, 1.5);
+    }
+  } else {
+    grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, '#05030f');
+    grad.addColorStop(1, '#1a1030');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+    ctx.fillStyle = '#fff';
+    stars.forEach(s=>{
+      s.tw += 0.05;
+      ctx.globalAlpha = 0.5 + Math.sin(s.tw)*0.5;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+}
+
+function gameLoop(){
+  if(!gameRunning) return;
+  const stage = getStage(level);
+  drawBackground(stage);
+
+  balloonX += (balloonTargetX - balloonX) * 0.25;
+  balloonY += (balloonTargetY - balloonY) * 0.25;
+
+  spawnTimer++;
+  const spawnGap = Math.max(18, 42 - level*3);
+  if(spawnTimer > spawnGap){
+    spawnTimer = 0;
+    spawnItem();
+  }
+
+  for(let i=items.length-1; i>=0; i--){
+    const it = items[i];
+    it.y += it.speed;
+    if(it.type==='gift') drawGift(it.x, it.y); else drawObstacle(it);
+
+    const dx = it.x - balloonX;
+    const dy = it.y - (balloonY - 10);
+    if(Math.abs(dx) < 24 && Math.abs(dy) < 26){
+      items.splice(i,1);
+      if(it.type === 'gift'){
+        collected++; score += 10;
+        if(collected % 5 === 0) level++;
+        updateStatus();
+      } else {
+        lives--;
+        updateStatus();
+        if(lives <= 0){ loseGame(); return; }
+      }
+      continue;
+    }
+    if(it.y > canvas.height + 30) items.splice(i,1);
+  }
+
+  drawBalloon(balloonX, balloonY);
+  gameLoopId = requestAnimationFrame(gameLoop);
+}
+
+function loseGame(){
+  gameRunning = false;
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  ctx.fillRect(0, canvas.height/2 - 46, canvas.width, 92);
+  ctx.fillStyle = '#7b5bff';
+  ctx.textAlign = 'center';
+  ctx.font = 'bold 18px sans-serif';
+  ctx.fillText('انتهت قلوبك! النقاط: ' + score, canvas.width/2, canvas.height/2 - 8);
+  ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('بنبدأ من جديد...', canvas.width/2, canvas.height/2 + 20);
+  setTimeout(startGame, 1500);
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  canvas = document.getElementById('gameCanvas');
+  attachControls();
+});
+</script>
+</body>
+</html>
